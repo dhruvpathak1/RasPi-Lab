@@ -18,8 +18,13 @@ buff = numpy.frombuffer(stream.getvalue(), dtype=numpy.uint8)
 #Now creates an OpenCV image
 image = cv2.imdecode(buff, 1)
 
+import os
+
+# Get the directory of the current script
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
 #Load a cascade file for detecting faces
-face_cascade = cv2.CascadeClassifier('/home/pi/Desktop/TIP/Face Detection/haarcascade_frontalface_default.xml')
+face_cascade = cv2.CascadeClassifier(os.path.join(script_dir, 'haarcascade_frontalface_default.xml'))
 
 #Convert to grayscale
 gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
